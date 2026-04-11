@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Personal | El Arquitecto Culinario</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "tertiary": "#00628c",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#e4beb4",
+                    "on-secondary-container": "#600009",
+                    "on-tertiary-fixed-variant": "#004c6d",
+                    "secondary-fixed": "#ffdad7",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#faf9f9",
+                    "primary-fixed": "#ffdbd1",
+                    "surface-variant": "#e3e2e2",
+                    "outline": "#907067",
+                    "inverse-surface": "#2f3131",
+                    "secondary-fixed-dim": "#ffb3ae",
+                    "on-tertiary-container": "#fcfcff",
+                    "tertiary-container": "#007caf",
+                    "secondary": "#b3272a",
+                    "surface-container-high": "#e9e8e8",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#faf9f9",
+                    "surface-tint": "#b02f00",
+                    "inverse-primary": "#ffb5a0",
+                    "on-secondary-fixed-variant": "#910816",
+                    "surface-dim": "#dadada",
+                    "on-primary-fixed-variant": "#862200",
+                    "primary-fixed-dim": "#ffb5a0",
+                    "surface-container-low": "#f4f3f3",
+                    "on-secondary-fixed": "#410004",
+                    "on-primary-fixed": "#3b0900",
+                    "secondary-container": "#fc5d59",
+                    "primary": "#b02f00",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#541200",
+                    "surface-container-highest": "#e3e2e2",
+                    "on-background": "#1a1c1c",
+                    "primary-container": "#ff5722",
+                    "inverse-on-surface": "#f1f0f0",
+                    "surface-container": "#efeeed",
+                    "tertiary-fixed-dim": "#86cfff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#faf9f9",
+                    "on-surface": "#1a1c1c",
+                    "on-surface-variant": "#5b4039",
+                    "on-tertiary-fixed": "#001e2e",
+                    "tertiary-fixed": "#c8e6ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-topbar { backdrop-filter: blur(12px); }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- NavigationDrawer (Sidebar) -->
+<aside class="hidden md:flex flex-col h-screen w-72 bg-stone-100 dark:bg-stone-950 shadow-xl fixed left-0 top-0 z-40 transition-all duration-300 ease-in-out p-4">
+<!-- Profile Header -->
+<div class="flex items-center gap-4 mb-10 px-2">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest border-2 border-primary">
+<img alt="Usuario Administrador" data-alt="professional portrait of a head chef in a white uniform with a confident expression in a high-end kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCakKY8x5INaOaZ52ZjdwnwX5xvHTB-6ZAPbtNS15FCCMt_Nwt5mOSFs2MrzE-VTpnDpR6q0T59N_wkeE2OwY7yzAhdTGHx0Hae_DgLDV4LwY_jsZwLrEih2QEh-0Kn4ZO9Z0IT3emUrNyiwm4iSofd5vq7sC4DQVoCFzciMAyNQuRuM2-pX8w_H-2Uhj8FdhT5GVS1w4ujSfTArXsPcTVi80yp0rvv_6iI3-WSe2JHPCuJz7Xt92Di2aOy9jEq1YjA7Neozu6iOg8"/>
+</div>
+<div>
+<p class="font-headline font-extrabold text-orange-800 leading-none">Maître D'</p>
+<p class="font-inter text-xs font-medium text-stone-500 uppercase tracking-tighter">Modo Administrador</p>
+</div>
+</div>
+<!-- Nav Links -->
+<nav class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-inter text-sm font-medium">Panel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-inter text-sm font-medium">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-orange-50 text-orange-700 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-inter text-sm font-medium">Gestión de Personal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-inter text-sm font-medium">Editor de Menú</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">skillet</span>
+<span class="font-inter text-sm font-medium">Monitor de Cocina</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-inter text-sm font-medium">Análisis</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-stone-200">
+<a class="flex items-center gap-3 px-4 py-3 text-stone-400 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-inter text-sm font-medium">Salir del Sistema</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 min-h-screen pb-24 md:pb-8">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-0 md:left-72 z-50 bg-white/85 backdrop-blur-md shadow-sm flex justify-between items-center px-6 py-3 w-full">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-orange-700">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-manrope font-bold text-lg tracking-tight text-orange-700">Directorio de Personal</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center px-3 py-1.5 bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-stone-400 text-sm mr-2">search</span>
+<input class="bg-transparent border-none text-xs focus:ring-0 p-0 text-stone-700 w-32 lg:w-48" placeholder="Búsqueda rápida..." type="text"/>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img alt="Avatar de perfil de usuario" data-alt="close up of a professional chef in white coat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqNPooz_-_M_YMlSkG05JxIWc5Lz9EJSnXM61Ma3p3Q60sPNQYnfNwiuD1yHRuS5JKqPSbaWTBNTJ6tIeW8Y5NbhojKf2g2e11OnUP9je_XmXm-MRFhHsAO0Tnbq4eaYju0dAQ2msmY2K-rQzb2_C7frRQDiiVmcdP-0co3W5HFFFXObr6q-zEUdDcLZCY0-Nym4mgcJy90M8ohvQflnO9G93jEtN_UOJWnlPUKHE1PdqJQYOnSGjDd56Pf5lhBKtd6jzUjqFFSvo"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="pt-20 px-6 max-w-7xl mx-auto">
+<!-- Page Header & Actions -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div class="space-y-1">
+<h2 class="text-3xl font-headline font-black text-orange-800 italic">Control de Personal</h2>
+<p class="text-on-surface-variant font-medium text-sm">Organice la arquitectura de su equipo culinario y de servicio.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-surface-container-highest text-on-surface font-semibold rounded-xl hover:bg-stone-200 transition-colors text-sm">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Filtros
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-br from-primary to-primary-container text-white font-bold rounded-xl shadow-lg active:scale-95 transition-all text-sm">
+<span class="material-symbols-outlined text-lg">add</span>
+                        Incorporar Miembro
+                    </button>
+</div>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container-low p-5 rounded-2xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-orange-700 mb-4">badge</span>
+<div>
+<p class="text-3xl font-headline font-bold text-orange-900 leading-none mb-1">42</p>
+<p class="text-xs font-semibold text-stone-500 uppercase tracking-widest">Personal Activo</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl flex flex-col justify-between border-l-4 border-secondary">
+<span class="material-symbols-outlined text-secondary mb-4">assignment_ind</span>
+<div>
+<p class="text-3xl font-headline font-bold text-stone-900 leading-none mb-1">08</p>
+<p class="text-xs font-semibold text-stone-500 uppercase tracking-widest">Pendiente de Revisión</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-tertiary mb-4">restaurant</span>
+<div>
+<p class="text-3xl font-headline font-bold text-stone-900 leading-none mb-1">14</p>
+<p class="text-xs font-semibold text-stone-500 uppercase tracking-widest">Equipo de Cocina</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-stone-600 mb-4">event_available</span>
+<div>
+<p class="text-3xl font-headline font-bold text-stone-900 leading-none mb-1">94%</p>
+<p class="text-xs font-semibold text-stone-500 uppercase tracking-widest">Cumplimiento de Turnos</p>
+</div>
+</div>
+</section>
+<!-- User Table Card -->
+<div class="bg-surface-container-lowest rounded-3xl shadow-[0_12px_40px_rgba(91,64,57,0.08)] overflow-hidden">
+<div class="p-6 border-b border-stone-50 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="relative w-full sm:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-stone-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-xl text-sm focus:ring-2 focus:ring-primary transition-all" placeholder="Buscar por nombre, cargo o estación..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-stone-400 uppercase tracking-wider mr-2">Ordenar por:</span>
+<select class="bg-transparent border-none text-xs font-bold text-orange-800 py-1 pl-0 focus:ring-0 cursor-pointer">
+<option>Nombre A-Z</option>
+<option>Contratación Reciente</option>
+<option>Cargo</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-xs font-bold text-stone-500 uppercase tracking-widest">Miembro</th>
+<th class="px-6 py-4 text-xs font-bold text-stone-500 uppercase tracking-widest">Cargo y Departamento</th>
+<th class="px-6 py-4 text-xs font-bold text-stone-500 uppercase tracking-widest">Estado</th>
+<th class="px-6 py-4 text-xs font-bold text-stone-500 uppercase tracking-widest text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-stone-50">
+<!-- User Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl overflow-hidden shadow-sm">
+<img alt="Miembro del Personal" data-alt="portrait of a professional chef in black uniform with a serious and focused expression in a professional kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYdGf_Hmr_RRjXfhhOeO9VjuUBEcA3fZCVgP2romwAMOIjZfhcnO-Iks-LCPDPi9VO8H6nIHOOI35Tur8UJ_-n0YcOTVo3SupADL20OMOzuINjbRSJZEWY-mr2Z2liDWJNwYLqvoMlySM5XbMfBSFnU0PWD4XwAxHojhTEugpmP25OPV-Q8qiHdIACdqSF8yxmp2XH_RW5XX7l74DNbuvaWSfjGYy9fnWPeXNztvHt3FYx9vW7oxAALVi46r_dxLFAs799JSPbW18"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Julian Rossi</p>
+<p class="text-xs text-on-surface-variant">j.rossi@culinaryarch.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div>
+<p class="text-sm font-semibold text-orange-800">Sous Chef Ejecutivo</p>
+<p class="text-xs text-stone-400">Cocina</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-green-100 text-green-700 text-[10px] font-black uppercase tracking-widest rounded-full">Activo</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-stone-400 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-stone-400 hover:text-error hover:bg-error-container rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl overflow-hidden shadow-sm">
+<img alt="Miembro del Personal" data-alt="professional woman in restaurant manager attire smiling warmly in a sophisticated dining room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYQjtP4iK-X3_lXoCte8NIHuEeuk3zY7GvAnyHMRJBTtlDrWEr45uDUtrJmfUMb5Qfo8EnqDx8BX2R-GR3uqrR0YCRVUsin3pi7Bt9QenP7qPqi_3CLnEGSrDwViezTMcQzIhb0-KIZ-D5ZD24TukoY4quoQxnLCsHKAdGQ3PGHCjcB2fxmJQjIG_Q2JTawOJnjwGUu3q77-kJuwGd2bjbQ1d_FYPQG1N5qWaw5L8ewZzrvQTCstacHKx8XOB778eLqxEhzkahKUI"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Elena Vance</p>
+<p class="text-xs text-on-surface-variant">e.vance@culinaryarch.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div>
+<p class="text-sm font-semibold text-orange-800">Sumiller Jefe</p>
+<p class="text-xs text-stone-400">Sala</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-green-100 text-green-700 text-[10px] font-black uppercase tracking-widest rounded-full">Activo</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-stone-400 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-stone-400 hover:text-error hover:bg-error-container rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl overflow-hidden shadow-sm">
+<img alt="Miembro del Personal" data-alt="young man in pastry chef uniform dusting powdered sugar over a dessert plate with focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByW6nKQxD_2r8g6lonEPOZZVXIPJiixirkETNJT-SCyWUZxq3CQNKDPY12eyQeMaTkrYvxxNJx8ak1-TjuysZuiJ0htNlw1wrLaFOrPrEMfUmEOrBqeD1Q_zILMstF0RnbdhJ9cj1LXTWEP5R_I_n7pa9voZFI5YRESMTSCJcdbSg7yptu9EgGyiVlcllDXYHqdVZo87HwVJ5JdoPhvJnT6cunk075vLPyzikb8SuL-DLSMbfPJrdpfjLB-ztYS-6p8SYglUu_sE0"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Marcus Thorne</p>
+<p class="text-xs text-on-surface-variant">m.thorne@culinaryarch.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div>
+<p class="text-sm font-semibold text-orange-800">Chef Pastelero</p>
+<p class="text-xs text-stone-400">Pastelería</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-orange-100 text-orange-700 text-[10px] font-black uppercase tracking-widest rounded-full">De Licencia</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-stone-400 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-stone-400 hover:text-error hover:bg-error-container rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl overflow-hidden shadow-sm">
+<img alt="Miembro del Personal" data-alt="man in white dress shirt and dark apron preparing a table in an upscale restaurant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbx0QBPFz-EHHNhRSMzBw24eFe8TzWpJt_B-Tnn0Au6Oy2PmecuBQTEM8pVq92Mxkygb--4m_tY1UZPHQkcim9ai69Ttyw8ru2FG5yo3zpzj-eknnbPoy3lIqVllA2ivEqI2oYarFn0UkMqcCt2rlBpZ-DGGIW-bHyY-Ri7rYxQZw69tZxGkADC_mVXRSj_6cAu7QZRF4p8Wm8UiU7wQN9iVbNJfVELic2HW1VYGijGYgYta0DuEa_hZsAX4qp2I4hd325hkp91wA"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Silas Kade</p>
+<p class="text-xs text-on-surface-variant">s.kade@culinaryarch.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div>
+<p class="text-sm font-semibold text-orange-800">Mesero Principal</p>
+<p class="text-xs text-stone-400">Sala</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-black uppercase tracking-widest rounded-full">Suspendido</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-stone-400 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-stone-400 hover:text-error hover:bg-error-container rounded-lg transition-all">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 flex items-center justify-between border-t border-stone-50">
+<p class="text-xs font-medium text-stone-500">Mostrando 1 a 4 de 42 miembros del personal</p>
+<div class="flex items-center gap-1">
+<button class="p-2 text-stone-400 hover:bg-stone-100 rounded-lg disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-orange-700 text-white rounded-lg text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-stone-100 rounded-lg text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-stone-100 rounded-lg text-xs font-bold">3</button>
+<button class="p-2 text-stone-400 hover:bg-stone-100 rounded-lg">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- FAB (Only on Home/Dashboard/Management screens) -->
+<button class="fixed bottom-24 right-6 md:bottom-10 md:right-10 w-14 h-14 bg-orange-700 text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 md:hidden">
+<span class="material-symbols-outlined text-3xl">person_add</span>
+</button>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white dark:bg-stone-900 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-3xl border-t border-stone-100 dark:border-stone-800">
+<a class="flex flex-col items-center justify-center text-stone-400 px-4 py-1" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Menú</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-orange-100 text-orange-800 rounded-xl px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Personal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 px-4 py-1" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Carrito</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 px-4 py-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Perfil</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Culinary Architect - Experiencia del Huésped</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "tertiary": "#00628c",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#e4beb4",
+                    "on-secondary-container": "#600009",
+                    "on-tertiary-fixed-variant": "#004c6d",
+                    "secondary-fixed": "#ffdad7",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#faf9f9",
+                    "primary-fixed": "#ffdbd1",
+                    "surface-variant": "#e3e2e2",
+                    "outline": "#907067",
+                    "inverse-surface": "#2f3131",
+                    "secondary-fixed-dim": "#ffb3ae",
+                    "on-tertiary-container": "#fcfcff",
+                    "tertiary-container": "#007caf",
+                    "secondary": "#b3272a",
+                    "surface-container-high": "#e9e8e8",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#faf9f9",
+                    "surface-tint": "#b02f00",
+                    "inverse-primary": "#ffb5a0",
+                    "on-secondary-fixed-variant": "#910816",
+                    "surface-dim": "#dadada",
+                    "on-primary-fixed-variant": "#862200",
+                    "primary-fixed-dim": "#ffb5a0",
+                    "surface-container-low": "#f4f3f3",
+                    "on-secondary-fixed": "#410004",
+                    "on-primary-fixed": "#3b0900",
+                    "secondary-container": "#fc5d59",
+                    "primary": "#b02f00",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#541200",
+                    "surface-container-highest": "#e3e2e2",
+                    "on-background": "#1a1c1c",
+                    "primary-container": "#ff5722",
+                    "inverse-on-surface": "#f1f0f0",
+                    "surface-container": "#efeeed",
+                    "tertiary-fixed-dim": "#86cfff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#faf9f9",
+                    "on-surface": "#1a1c1c",
+                    "on-surface-variant": "#5b4039",
+                    "on-tertiary-fixed": "#001e2e",
+                    "tertiary-fixed": "#c8e6ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-glass {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface mb-24 md:mb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/85 dark:bg-stone-900/85 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-3 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-stone-500 dark:text-stone-400">menu</span>
+<span class="text-xl font-black text-orange-800 dark:text-orange-500 italic">The Culinary Architect</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-manrope font-bold text-lg tracking-tight text-orange-700 dark:text-orange-500" href="#">Menú</a>
+<a class="font-manrope font-bold text-lg tracking-tight text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors px-2 py-1 rounded-lg" href="#">Mis Pedidos</a>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a professional chef in white uniform with a friendly smile, warm kitchen lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdqoKHA7DbU_-giCwgHsQ0xAT4FLqME-lUDIVBhBIKl-d9f6KP74KWTgivVAI4KC6u4NKwbyWFKkX_crHDzicWjXgqjH6ncjviDE4zDemkf4kaOT68g4V5OuQ_ZAPUBElJVlR3tnw4hXkLal42OXqPjKlG4xiHqpVTVS9eiOucCVVouZ37LTiYWu3RANd_pUYUPFqzad3uLnTBxaUV123MZD5bUhzkQOntPI_XLjQrl5mSwBpAeHR7dtLAFzsQ3kkUVS0mFFoC-2Y"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-20 px-4 md:px-8 max-w-7xl mx-auto">
+<!-- Hero Section: Editorial Style -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 my-8">
+<div class="md:col-span-8 relative rounded-3xl overflow-hidden min-h-[300px] flex items-end p-8 group">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Artisanal hand-crafted pasta with truffle shavings and sage, cinematic lighting on a rustic wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEd4fAD7NGa3ZMcefCTk4FIZOa3sSkegY3bmwaEjaQDaXX-LTiBvQ8oYcD8eBkT9lMlX3j24vKAInBVICYz7qvuB-EO2BORIgPceYnQJobkDx2jxAzvKV-Zxk3FwTFxGamsL8lwv2VBKCcnSgjm2fVqNLDFdWOcZ2RTcLnEkNla4lsgELTpWTzgjwU209dw0uXrgnMMZmtd_WY8Kosap9umBXQqVEwCXxKc68kAyR-e_5HNhPfbeE7hfzKE2AryD6TtFP8ZEeyj5M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent"></div>
+<div class="relative z-10 text-white">
+<span class="bg-primary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Especial de Temporada</span>
+<h2 class="text-4xl md:text-5xl font-extrabold leading-tight">Agnolotti de <br/>Trufa y Salvia</h2>
+<p class="mt-2 text-surface-variant font-medium opacity-90">Pasta hecha a mano, mantequilla tostada, parmesano añejado 24 meses.</p>
+</div>
+</div>
+<div class="md:col-span-4 bg-primary-container text-on-primary-container p-8 rounded-3xl flex flex-col justify-between">
+<div>
+<h3 class="text-2xl font-bold tracking-tight">Tu Cocina, <br/>Arquitectada.</h3>
+<p class="mt-4 opacity-80 text-sm">Cada plato es un plano de sabor. Rastrea tu pedido en tiempo real o explora nuestro menú diario seleccionado.</p>
+</div>
+<div class="mt-8">
+<button class="bg-on-primary-container text-primary-container w-full py-4 rounded-xl font-bold transition-all hover:opacity-90 active:scale-95">Explorar Colección Signature</button>
+</div>
+</div>
+</section>
+<!-- Main Content Area: Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12">
+<!-- Menu Column -->
+<section class="lg:col-span-8">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-3xl font-black tracking-tighter text-on-surface">El Menú</h2>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-semibold">Entrantes</button>
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary text-sm font-semibold">Principales</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface text-sm font-semibold">Postres</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<!-- Menu Item 1 -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all border border-stone-100/50">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Sous-vide duck breast with cherry reduction and parsnip puree, elegant plating, high-end restaurant lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBMX3DlnP69GQQwYxwa7kFQYvBgfXKZKlYW21ppuN8ILz5LhEDnyFncRcf9VsNfnvFK5YCJYxMLeqQ8HrBnHgTenRGM8Z6rX-FEt9M0JV6F02w0p6kNaOr-BuNVWTSWd6IVIpRwAHFSCkVevNPjdNaO83xhEcA4Ogy_PUhGMwTWC41VSuemeajZuWt2sQ0Z8Ou61uNfOiC8E6iJb6jNp-yawkNf3VTl0GWwbk5UzdK14hc3R873GlF7rPK8dKXfPP6QoJks1FWudg"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-bold text-sm">$32</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline text-xl font-bold">Pechuga de Pato Añeja</h4>
+<span class="material-symbols-outlined text-stone-400">add_circle</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2">Pato madurado 14 días, glaseado de cereza, chirivía asada, cebollino tostado.</p>
+</div>
+</div>
+<!-- Menu Item 2 -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all border border-stone-100/50">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Pan-seared scallops with pea foam and mint oil, artistic presentation on a dark ceramic plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6W5Xa3p9GbzkK0ni1XUVJh8cc_uQ2ZRpT4cNqQzzYxozm4bMAYCCmoOpO4u__Mb-9ilrQwZapBCRXGerSeFuRrCJy89McfWCF0fCqCzjaeRw8I3keaCUQP_SunL-UajneEpwaI1QjNlaV-u7TsqGH96eJbbVnNpX4U2ZLOcCk1lq7hYue42hHjV7kIc1JwgCKXl_tBxTxVu3zXI2LQvMd91Y9v5Y7DsECFkLvkoAZeHVjbqnoPmoW5FENs1WJS-qIgkuk3U3edPk"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-bold text-sm">$28</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline text-xl font-bold">Vieiras de Hokkaido</h4>
+<span class="material-symbols-outlined text-stone-400">add_circle</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2">Texturas de guisantes, aceite de menta, limón en conserva, masa madre crujiente.</p>
+</div>
+</div>
+<!-- Menu Item 3 -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all border border-stone-100/50">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Wagyu beef slider with caramelized onions and blue cheese on a brioche bun, moody studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQoFdznN7kt4dplRD0SPpJuDjo22Gv57p7iocIUL-VTkw-LO1emgvObikh_RHOWSuvD9-OBnRzUSMZtadWom5hGTpm0PdXeGtFNSnJpZEZUiLFdFcSkbBl9yjtQHMNczHaIFpiHMkWRmXfqkke0UsMm-b0XwrNjwmoU0xHz5GccsXyJRT-VynGd5jxKwLgWeuAHcHKCFrVZVIBWlq8BI1Njf7YfS8qzq1nIzOz5iYtFRDxlGqsSXJwB3iDdjDrtzY6MFk3pSYyo98"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-bold text-sm">$24</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline text-xl font-bold">Sliders Architect</h4>
+<span class="material-symbols-outlined text-stone-400">add_circle</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2">Mezcla de Wagyu A5, mermelada de cebolla balsámica, queso azul de cava, brioche.</p>
+</div>
+</div>
+<!-- Menu Item 4 -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all border border-stone-100/50">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Roasted cauliflower steak with tahini drizzle and pomegranate seeds, bright Mediterranean aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-DC_7h5RO0McN49houD92SmW0rNukB5Rr8VR1b2hMZyOjDEFLcq15pQxrj6nccVhBwgNAHJklAT04t5UaNj4yy_3J5emh3PjrYOLyYaPBToFtxsiNJhGqEsbLqN-qedkK_fCatxls9mPzs0pIUquwiefdPdsFmJukWA4u1E5yKKAnnRIqIBmdF7dVxRAs7T8IUwoEcoOU_ZjQ0hI9ehTAOa-zCtCqG3CPaqfuL_1ani3E3RvMqQ6C98T8y5hqbwP-TzLYEAv8IUg"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-bold text-sm">$19</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline text-xl font-bold">Flora Rostizada</h4>
+<span class="material-symbols-outlined text-stone-400">add_circle</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2">Filete de coliflor, tahini ahumado, zumaque, gastrique de granada.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar: Cart & History -->
+<aside class="lg:col-span-4 space-y-8">
+<!-- Shopping Cart Preview -->
+<div class="bg-surface-container-low rounded-[2rem] p-6 sticky top-24">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-extrabold tracking-tight">Tu Selección</h3>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold">2 ARTÍCULOS</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex gap-4 items-center">
+<div class="w-16 h-16 rounded-xl overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Close up of agnolotti pasta with brown butter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9uCjSXtSnEQxayUh7jCKwxxkCWwVYfl4m4V0WS95g1_dDWT17Yi4l8FBnN5bVv4nrsZ75d0uMGlPkHHIM2nrPbaBFQKnU0-UDRW9SE8QwYL84IFnmCtwBPDgkVP4jLU0xW8A2FxthKKfNvdKb0pPB9jEW1o_k1tiY4MTOb-4c28OJQi7pJAP2GC7vUozq-CMOqMiH5_BvyS2q09YAf_G4iZVDHERIGXl4RPzLmNTbWt1N2ug9J1bFSnoqPVG9cxVP2GcA2x6AGCU"/>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-sm">Agnolotti de Trufa</h5>
+<p class="text-xs text-on-surface-variant">Cant: 1</p>
+</div>
+<p class="font-bold text-sm text-primary">$34</p>
+</div>
+<div class="flex gap-4 items-center">
+<div class="w-16 h-16 rounded-xl overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Close up of Wagyu beef slider" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUoywjMeP6mgVBKnL83gTNG2QuhMmP1KdZ1z__5m_Uro68yuplik6D2LM0A0xGA895DZ-46LG_ZqpjoXgJIu6CJaWrRN-06da6nY-i29rk6zLH5qa4NJVHus2n-Erq6IGAowh6BmUYGbtGKaQWid26cmcXCBE5B0Q0ERCQ7pQnO6q2GNsqc-qq981KQGBLinAu0-0HbdxvcPhqyXjhrCLzXTo1vLGpUtm4UHn4Kqwc8oyGh9LXHbsb8pxU5QE_EegchOd72fUjz6Q"/>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-sm">Sliders Architect</h5>
+<p class="text-xs text-on-surface-variant">Cant: 1</p>
+</div>
+<p class="font-bold text-sm text-primary">$24</p>
+</div>
+</div>
+<div class="border-t border-stone-200/50 pt-4 space-y-2 mb-6">
+<div class="flex justify-between text-sm text-on-surface-variant">
+<span>Subtotal</span>
+<span>$58.00</span>
+</div>
+<div class="flex justify-between text-sm text-on-surface-variant">
+<span>Tarifa de Servicio</span>
+<span>$4.50</span>
+</div>
+<div class="flex justify-between text-lg font-black mt-2">
+<span>Total</span>
+<span class="text-secondary">$62.50</span>
+</div>
+</div>
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-4 rounded-2xl font-bold shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">shopping_cart_checkout</span>
+                        Confirmar Pedido
+                    </button>
+</div>
+<!-- Order History -->
+<div class="bg-surface-container-highest/50 rounded-[2rem] p-6">
+<h3 class="text-lg font-bold tracking-tight mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-stone-400">history</span>
+                        Viajes Recientes
+                    </h3>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex justify-between items-center">
+<div>
+<p class="text-xs font-bold text-stone-400 uppercase tracking-tighter">24 Oct, 2023</p>
+<p class="font-bold text-sm">Maridaje Signature</p>
+</div>
+<span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-lg font-bold">Entregado</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex justify-between items-center">
+<div>
+<p class="text-xs font-bold text-stone-400 uppercase tracking-tighter">12 Oct, 2023</p>
+<p class="font-bold text-sm">Bistro de Semana</p>
+</div>
+<span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-lg font-bold">Entregado</span>
+</div>
+</div>
+<button class="w-full text-center mt-4 text-xs font-bold text-stone-500 uppercase tracking-widest hover:text-primary transition-colors">Ver Todo el Historial</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white dark:bg-stone-900 rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<!-- Menu Active -->
+<a class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300 rounded-xl px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-weight="fill">restaurant</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Menú</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 hover:text-orange-600 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Pedidos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 hover:text-orange-600 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Carrito</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 hover:text-orange-600 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Perfil</span>
+</a>
+</nav>
+</body></html>

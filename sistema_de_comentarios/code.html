@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reseñas y Calificaciones | El Arquitecto Culinario</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "tertiary": "#00628c",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#e4beb4",
+                        "on-secondary-container": "#600009",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "secondary-fixed": "#ffdad7",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#faf9f9",
+                        "primary-fixed": "#ffdbd1",
+                        "surface-variant": "#e3e2e2",
+                        "outline": "#907067",
+                        "inverse-surface": "#2f3131",
+                        "secondary-fixed-dim": "#ffb3ae",
+                        "on-tertiary-container": "#fcfcff",
+                        "tertiary-container": "#007caf",
+                        "secondary": "#b3272a",
+                        "surface-container-high": "#e9e8e8",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "background": "#faf9f9",
+                        "surface-tint": "#b02f00",
+                        "inverse-primary": "#ffb5a0",
+                        "on-secondary-fixed-variant": "#910816",
+                        "surface-dim": "#dadada",
+                        "on-primary-fixed-variant": "#862200",
+                        "primary-fixed-dim": "#ffb5a0",
+                        "surface-container-low": "#f4f3f3",
+                        "on-secondary-fixed": "#410004",
+                        "on-primary-fixed": "#3b0900",
+                        "secondary-container": "#fc5d59",
+                        "primary": "#b02f00",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#541200",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-background": "#1a1c1c",
+                        "primary-container": "#ff5722",
+                        "inverse-on-surface": "#f1f0f0",
+                        "surface-container": "#efeeed",
+                        "tertiary-fixed-dim": "#86cfff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#faf9f9",
+                        "on-surface": "#1a1c1c",
+                        "on-surface-variant": "#5b4039",
+                        "on-tertiary-fixed": "#001e2e",
+                        "tertiary-fixed": "#c8e6ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/85 dark:bg-stone-900/85 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-3 w-full">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-orange-700 dark:text-orange-500 p-2 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors rounded-full active:scale-95 active:duration-75">menu</button>
+<span class="text-xl font-black text-orange-800 dark:text-orange-500 italic font-headline">El Arquitecto Culinario</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Primer plano de un chef profesional en cocina de alta gama" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtSt3oV6Ywf3bDztKSVfiFls0N6ZdVapiuzBP-nWYAS6dTkVnXVJeB2dHfEapkEN8oMVlvcap3Cg113eafxfyeNWyRnwcJHTejUaR-F0IhXZV5tmK7ARqKp0LSBXkDlBC2oM71RvjaI0ZLxLdeT3Ig4lI32jqswXOgsPIpWVBHmHXS4iPyqRmCJYtuyK4SJVHb7DIEG-CCjO0yMgGc9VZ6AmXEe97qewYKxga1StvUSVzUeRis9FTOuX0H3mad7I7-wgIEMENSgYo"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-72 p-4 bg-stone-100 dark:bg-stone-950 shadow-xl sticky top-16">
+<div class="flex flex-col h-full gap-2">
+<div class="px-4 py-6 mb-4 bg-stone-100 dark:bg-stone-900 rounded-xl">
+<h2 class="font-headline font-extrabold text-orange-800 text-lg">Maître D'</h2>
+<p class="text-stone-600 dark:text-stone-400 text-sm font-medium">Modo Administrador</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 transition-all duration-300 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-orange-700">dashboard</span>
+<span class="font-medium text-sm">Panel de Control</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 transition-all duration-300 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-orange-700">inventory_2</span>
+<span class="font-medium text-sm">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400 rounded-lg group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">skillet</span>
+<span class="font-medium text-sm">Pantalla de Cocina</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 transition-all duration-300 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-orange-700">group</span>
+<span class="font-medium text-sm">Gestión de Personal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 transition-all duration-300 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-orange-700">restaurant_menu</span>
+<span class="font-medium text-sm">Editor de Menú</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 transition-all duration-300 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-orange-700">monitoring</span>
+<span class="font-medium text-sm">Análisis</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-6 md:p-10 mb-20 md:mb-0 bg-surface">
+<!-- Header Section -->
+<div class="max-w-5xl mx-auto">
+<div class="mb-12">
+<h1 class="text-4xl md:text-5xl font-black font-headline tracking-tight text-on-surface mb-2">Comentarios de Clientes</h1>
+<p class="text-on-surface-variant font-medium">Monitoreando la excelencia culinaria a través de los ojos de nuestros clientes.</p>
+</div>
+<!-- Rating Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="col-span-1 md:col-span-1 bg-surface-container-low p-8 rounded-3xl flex flex-col items-center justify-center text-center">
+<span class="text-6xl font-black font-headline text-orange-700 mb-2">4.8</span>
+<div class="flex gap-1 mb-2 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="text-sm font-semibold uppercase tracking-widest text-on-surface-variant">Calificación Global</span>
+</div>
+<div class="col-span-1 md:col-span-2 bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center gap-4">
+<span class="w-4 text-xs font-bold font-headline">5</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-[85%] bg-primary"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">85%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-4 text-xs font-bold font-headline">4</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-[10%] bg-primary"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">10%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-4 text-xs font-bold font-headline">3</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-[3%] bg-primary"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">3%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-4 text-xs font-bold font-headline">2</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-[1%] bg-secondary"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">1%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-4 text-xs font-bold font-headline">1</span>
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-[1%] bg-secondary"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">1%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Submit Review Card -->
+<div class="bg-surface-container-low p-8 rounded-3xl mb-12 shadow-[0_12px_40px_rgba(91,64,57,0.08)]">
+<h3 class="text-2xl font-bold font-headline mb-6">Dejar una Nota Interna</h3>
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-6">
+<span class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Tu Puntuación</span>
+<div class="flex gap-2 text-stone-300">
+<button class="material-symbols-outlined text-3xl hover:text-orange-600 transition-colors">star</button>
+<button class="material-symbols-outlined text-3xl hover:text-orange-600 transition-colors">star</button>
+<button class="material-symbols-outlined text-3xl hover:text-orange-600 transition-colors">star</button>
+<button class="material-symbols-outlined text-3xl hover:text-orange-600 transition-colors">star</button>
+<button class="material-symbols-outlined text-3xl hover:text-orange-600 transition-colors">star</button>
+</div>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface-container-highest border-none rounded-2xl p-4 focus:ring-2 focus:ring-primary h-32 placeholder:text-stone-500 font-body" placeholder="Cuéntanos sobre el desempeño en cocina..."></textarea>
+</div>
+<div class="flex justify-end">
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-3 rounded-full font-bold shadow-lg active:scale-95 transition-transform">Enviar Reporte</button>
+</div>
+</div>
+</div>
+<!-- Reviews Feed -->
+<div class="space-y-6">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xl font-bold font-headline">Últimas Reseñas</h3>
+<div class="flex bg-surface-container-high rounded-full p-1">
+<button class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-tighter bg-white shadow-sm">Recientes</button>
+<button class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-tighter text-stone-500">Críticas</button>
+</div>
+</div>
+<!-- Review Item 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl border-l-4 border-primary shadow-sm hover:shadow-md transition-shadow relative group">
+<div class="flex gap-4">
+<div class="w-14 h-14 rounded-2xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Retrato de una comensal sofisticada en un restaurante" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwZeJjojCM1dr7E6ade5V8QCNg4311OXRYeNi5faY7zdQu1K3qCEvGzKmkJS4kKpMhrGGRwhsWLq1H_WL9aWDJSEDxjlXH5kGJnPR17o2KDkpAdPyYFRgpHD6tuCeH62UrgjcqnFeUqbIugbY-uhrGZLRcCcN8P84VvGorNX_ILI8qw0DG4IvtX6k3blyWvBx-gKWS4TM5qXWEVPpx4t3wiYa5TAMHUF76QrRVDQ9zwnHPKmGpiGxZR4l7pXtvofFiqWpx0OwAcWM"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h4 class="font-bold font-headline text-lg">Elena Vance</h4>
+<div class="flex text-primary gap-0.5 scale-75 origin-left">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<span class="text-xs text-stone-400 font-medium">hace 2 horas</span>
+</div>
+<p class="text-on-surface-variant font-body leading-relaxed">El risotto con infusión de azafrán fue una clase magistral de equilibrio. Sutil, aromático y perfectamente cremoso. El Maître D’ manejó nuestra mesa a la perfección.</p>
+<div class="mt-6 flex justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="flex items-center gap-2 px-4 py-2 bg-error-container text-on-error-container rounded-full text-xs font-bold uppercase tracking-widest active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">delete</span>
+                                    Eliminar
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Review Item 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl border-l-4 border-secondary shadow-sm hover:shadow-md transition-shadow relative group">
+<div class="flex gap-4">
+<div class="w-14 h-14 rounded-2xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Primer plano de un hombre cenando en un bistro de lujo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALbt2e1SIc4VxujV1vqQ6HRdgfEo2ym_3Ddhzdf7Vcgqebk6dU7VrUud4axqzGWUdewtwByU3OaCGVBdjwufhEnc69TcDBjvy4k1WDFu_7utBoQEXTjvBxs6R_XaKks0Ma3sHCkgGrzW7ygjGh87zi-2q2Usj-jjsG646bA1gblWgPnCvG53V0-wjP3Ms6qNTI-db43Iu4tEeRmroyHS4xFe2nsK_HAOu5jsMBaXJkPx92dwqWzGEBHuZgW0tOYxDRNGXJB_ZJrYg"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h4 class="font-bold font-headline text-lg">Julian Thorne</h4>
+<div class="flex text-primary gap-0.5 scale-75 origin-left">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</div>
+<span class="text-xs text-stone-400 font-medium">hace 1 día</span>
+</div>
+<p class="text-on-surface-variant font-body leading-relaxed">El tiempo de espera para el plato principal superó los 45 minutos. El pato confitado estaba ligeramente salado, aunque el maridaje de vinos sugerido por el personal fue impecable.</p>
+<div class="mt-6 flex gap-4 justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">flag</span>
+                                    Reportar
+                                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-error-container text-on-error-container rounded-full text-xs font-bold uppercase tracking-widest active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">delete</span>
+                                    Eliminar
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Review Item 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl border-l-4 border-tertiary shadow-sm hover:shadow-md transition-shadow relative group">
+<div class="flex gap-4">
+<div class="w-14 h-14 rounded-2xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Retrato de una mujer joven sonriendo en un restaurante elegante" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHnKZ9FGzeoMErqX87XyIC9Xf-ciVLa_3oihyiKxrCi1kqlfbXt1eSPoGwIM89pnvLJYv3wvlI2yRW7oKPxQB2M5tZ8qdmsI4N1CTx14OzFYC9xBl3Y34J37EJoGJqCz1bDoqxr_nXEpCneSp04eYv7IzSAWbIxWhENhGJqFW8cRDVIKccOZFlf4hIieUbYB3PNDl76C-ZB00itAHnKQ7kjvTfVofUPW35e76-GR_Yin4HQj-SUgINKSVBTRNgc6-rnewcEjCd0yg"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h4 class="font-bold font-headline text-lg">Aria Sterling</h4>
+<div class="flex text-primary gap-0.5 scale-75 origin-left">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</div>
+<span class="text-xs text-stone-400 font-medium">hace 3 días</span>
+</div>
+<p class="text-on-surface-variant font-body leading-relaxed">El ambiente es inigualable. Cada detalle, desde la mantelería hasta la acústica, está cuidado al detalle. El postre de autor fue lo mejor de nuestra velada.</p>
+<div class="mt-6 flex justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="flex items-center gap-2 px-4 py-2 bg-error-container text-on-error-container rounded-full text-xs font-bold uppercase tracking-widest active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">delete</span>
+                                    Eliminar
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white dark:bg-stone-900 border-t border-stone-100 dark:border-stone-800 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex justify-around items-center px-4 py-3 pb-safe rounded-t-3xl">
+<button class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Menú</span>
+</button>
+<button class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Pedidos</span>
+</button>
+<button class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Carrito</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300 rounded-xl px-4 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Perfil</span>
+</button>
+</nav>
+</body></html>

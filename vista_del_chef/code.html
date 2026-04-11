@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vista del Chef - El Arquitecto Culinario</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error-container": "#ffdad6",
+                "tertiary": "#00628c",
+                "on-tertiary": "#ffffff",
+                "on-primary": "#ffffff",
+                "outline-variant": "#e4beb4",
+                "on-secondary-container": "#600009",
+                "on-tertiary-fixed-variant": "#004c6d",
+                "secondary-fixed": "#ffdad7",
+                "on-error-container": "#93000a",
+                "surface-bright": "#faf9f9",
+                "primary-fixed": "#ffdbd1",
+                "surface-variant": "#e3e2e2",
+                "outline": "#907067",
+                "inverse-surface": "#2f3131",
+                "secondary-fixed-dim": "#ffb3ae",
+                "on-tertiary-container": "#fcfcff",
+                "tertiary-container": "#007caf",
+                "secondary": "#b3272a",
+                "surface-container-high": "#e9e8e8",
+                "on-secondary": "#ffffff",
+                "on-error": "#ffffff",
+                "background": "#faf9f9",
+                "surface-tint": "#b02f00",
+                "inverse-primary": "#ffb5a0",
+                "on-secondary-fixed-variant": "#910816",
+                "surface-dim": "#dadada",
+                "on-primary-fixed-variant": "#862200",
+                "primary-fixed-dim": "#ffb5a0",
+                "surface-container-low": "#f4f3f3",
+                "on-secondary-fixed": "#410004",
+                "on-primary-fixed": "#3b0900",
+                "secondary-container": "#fc5d59",
+                "primary": "#b02f00",
+                "error": "#ba1a1a",
+                "on-primary-container": "#541200",
+                "surface-container-highest": "#e3e2e2",
+                "on-background": "#1a1c1c",
+                "primary-container": "#ff5722",
+                "inverse-on-surface": "#f1f0f0",
+                "surface-container": "#efeeed",
+                "tertiary-fixed-dim": "#86cfff",
+                "surface-container-lowest": "#ffffff",
+                "surface": "#faf9f9",
+                "on-surface": "#1a1c1c",
+                "on-surface-variant": "#5b4039",
+                "on-tertiary-fixed": "#001e2e",
+                "tertiary-fixed": "#c8e6ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-glass {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9f9;
+            color: #1a1c1c;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface selection:bg-primary-fixed">
+<!-- TopAppBar -->
+<header class="bg-white/85 dark:bg-stone-900/85 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-3 w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-orange-700 dark:text-orange-500 cursor-pointer p-2 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors rounded-full active:scale-95 active:duration-75" data-icon="menu">menu</span>
+<span class="text-xl font-black text-orange-800 dark:text-orange-500 italic font-manrope">El Arquitecto Culinario</span>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-orange-700 dark:text-orange-500 font-manrope font-bold text-lg tracking-tight" href="#">Panel</a>
+<a class="text-stone-500 dark:text-stone-400 font-manrope font-bold text-lg tracking-tight hover:text-orange-700 transition-colors" href="#">Pantalla Cocina</a>
+<a class="text-stone-500 dark:text-stone-400 font-manrope font-bold text-lg tracking-tight hover:text-orange-700 transition-colors" href="#">Análisis</a>
+</nav>
+<div class="h-10 w-10 rounded-full bg-orange-100 flex items-center justify-center overflow-hidden border-2 border-primary-container">
+<img alt="Perfil de usuario" class="w-full h-full object-cover" data-alt="professional portrait of a head chef in white uniform with a confident expression in a high-end kitchen setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASvXKy9SqOjDlS0bA18BAfqscv-vKoWEqFTD48GpMD5kcTfXJ9tIbmheU6tuPXa99spQ67UlDSpHqSg4m8WP8pLqbuk33lAoRdv6MSHi_i7329xd8xBaQOQ993eV2hE5zTvvthFcNgMzZXuF7o0zfY5WyNdNeREsvc0RY0rtk7YiD6GG0UbC-1vFxc6Z6qldr-5eRmJcw9EbjoKENGBmag9DCc__WrApBiPhHKUiL7cqyNcmHt1cH_0MwmFVUvcInIHewNjF7F82o"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- NavigationDrawer (Sidebar) -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-72 bg-stone-100 dark:bg-stone-950 p-4 fixed left-0 top-16 shadow-xl transition-all duration-300 ease-in-out z-40">
+<div class="flex items-center gap-3 mb-8 px-2 py-4 bg-stone-200/50 dark:bg-stone-900/50 rounded-xl">
+<div class="h-12 w-12 rounded-full overflow-hidden bg-white">
+<img alt="Usuario Administrador" class="w-full h-full object-cover" data-alt="close up profile of a professional chef" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGaogy0vrYpEn9dljAkh2gr4ODAz9jT2El1QRGvnlg_CtILImG3mCoaCrOKVDs8sPwYnrRXCcDM9pNpxSINWKTEKhdP4GRGdEHg8vHJtHWBOzT6j6y1dKiz5gX7VGaERa9-i8PcNbRe2g6hK7oEUCweFYogz0fRuE8ix8hgzEBPIovGtzwqnTLol0q_uQunrh18PCHI6tQKasQ5-Zbkx-9GliHg2MvoLLJpHDwymEGhvE_nzTJYLPKSeHK5829Ia-_ErQMzOl7X1w"/>
+</div>
+<div>
+<p class="font-manrope font-extrabold text-orange-800 dark:text-orange-500 leading-tight">Maitre D'</p>
+<p class="text-xs text-stone-500 font-medium">Modo Admin</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Panel
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span> Inventario
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span> Gestión de Personal
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span> Editor de Menú
+                </a>
+<a class="flex items-center gap-3 bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400 rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="skillet">skillet</span> Pantalla Cocina
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span> Análisis
+                </a>
+</nav>
+<div class="mt-auto p-4 bg-orange-100/50 dark:bg-orange-900/10 rounded-2xl">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-orange-800 uppercase tracking-wider">Carga en Cocina</span>
+<span class="text-xs font-bold text-orange-800">85%</span>
+</div>
+<div class="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
+<div class="bg-orange-600 h-full w-[85%]"></div>
+</div>
+</div>
+</aside>
+<!-- Main Content (Chef's View) -->
+<main class="flex-1 md:ml-72 p-6 pb-24 md:pb-6 bg-surface">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Servicio Activo</h1>
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1 px-3 py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full text-sm font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> 12 Pedidos Urgentes
+                        </span>
+<span class="text-on-surface-variant font-medium text-sm">Estación Principal: 4 Chefs Activos</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-6 py-3 bg-tertiary text-on-tertiary rounded-full font-bold transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="print">print</span> Todos los Tickets
+                    </button>
+<button class="flex items-center gap-2 px-6 py-3 bg-surface-container-highest text-on-surface rounded-full font-bold border border-outline-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span> Filtros
+                    </button>
+</div>
+</div>
+<!-- Bento Kitchen Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
+<!-- Order Card 1 (Urgent) -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_40px_rgba(91,64,57,0.06)] border-l-[6px] border-secondary relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-stone-400 font-bold text-xs uppercase tracking-widest mb-1 block">Mesa 14 • Pedido #1082</span>
+<h2 class="text-2xl font-bold font-headline text-on-surface">Ribeye Artesanal</h2>
+</div>
+<div class="text-right">
+<span class="text-secondary font-black text-2xl">08:45</span>
+<p class="text-[10px] text-stone-500 uppercase font-bold">Tiempo Transcurrido</p>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-start gap-3 p-4 bg-secondary-fixed/30 rounded-2xl">
+<span class="material-symbols-outlined text-secondary" data-icon="warning" data-weight="fill">warning</span>
+<div>
+<p class="font-bold text-on-secondary-fixed-variant">Término Medio + Mantequilla de Trufa</p>
+<p class="text-sm text-on-surface-variant italic">Sin champiñones en la guarnición lateral.</p>
+</div>
+</div>
+<ul class="space-y-3 px-2">
+<li class="flex justify-between items-center text-lg font-medium">
+<span>1x Papas Artesanales</span>
+<span class="material-symbols-outlined text-stone-300" data-icon="check_circle">check_circle</span>
+</li>
+<li class="flex justify-between items-center text-lg font-medium">
+<span>1x Espárragos Asados</span>
+<span class="material-symbols-outlined text-stone-300" data-icon="check_circle">check_circle</span>
+</li>
+</ul>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<button class="py-4 px-4 bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300 rounded-2xl font-black uppercase text-sm tracking-widest transition-all hover:bg-orange-200 active:scale-95">
+                            En Preparación
+                        </button>
+<button class="py-4 px-4 bg-surface-container-high text-on-surface-variant rounded-2xl font-black uppercase text-sm tracking-widest transition-all hover:bg-primary-container hover:text-on-primary-container active:scale-95">
+                            Listo
+                        </button>
+</div>
+</div>
+<!-- Order Card 2 (Standard) -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_40px_rgba(91,64,57,0.06)] border-l-[6px] border-primary relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-stone-400 font-bold text-xs uppercase tracking-widest mb-1 block">Mesa 05 • Pedido #1085</span>
+<h2 class="text-2xl font-bold font-headline text-on-surface">Linguine de Langosta</h2>
+</div>
+<div class="text-right">
+<span class="text-on-surface font-black text-2xl">03:12</span>
+<p class="text-[10px] text-stone-500 uppercase font-bold">Nuevo Ticket</p>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<ul class="space-y-3 px-2">
+<li class="flex justify-between items-center text-lg font-medium">
+<span class="flex items-center gap-2">2x Linguine Clásico</span>
+</li>
+<li class="flex justify-between items-center text-lg font-medium">
+<span>1x Ensalada de Burrata</span>
+</li>
+<li class="flex justify-between items-center text-lg font-medium">
+<span>1x Focaccia de Ajo</span>
+</li>
+</ul>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<button class="py-4 px-4 bg-primary text-on-primary rounded-2xl font-black uppercase text-sm tracking-widest transition-all shadow-md active:scale-95">
+                            En Preparación
+                        </button>
+<button class="py-4 px-4 bg-surface-container-high text-on-surface-variant rounded-2xl font-black uppercase text-sm tracking-widest transition-all hover:bg-primary-container hover:text-on-primary-container active:scale-95">
+                            Listo
+                        </button>
+</div>
+</div>
+<!-- Order Card 3 (Processing) -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_40px_rgba(91,64,57,0.06)] border-l-[6px] border-tertiary relative overflow-hidden group">
+<div class="absolute top-4 right-4 animate-pulse">
+<span class="flex h-3 w-3 rounded-full bg-tertiary"></span>
+</div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-stone-400 font-bold text-xs uppercase tracking-widest mb-1 block">Mesa 22 • Pedido #1079</span>
+<h2 class="text-2xl font-bold font-headline text-on-surface">Dúo de Pato</h2>
+</div>
+<div class="text-right">
+<span class="text-tertiary font-black text-2xl">14:20</span>
+<p class="text-[10px] text-stone-500 uppercase font-bold">Cocinando</p>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="p-4 bg-tertiary-fixed/30 rounded-2xl border border-tertiary-container/20">
+<p class="font-bold text-on-tertiary-fixed-variant">Alerta Alergia: Mariscos</p>
+<p class="text-sm text-on-surface-variant">Asegurar no contaminación cruzada con estación de mariscos.</p>
+</div>
+<ul class="space-y-3 px-2 opacity-50">
+<li class="flex justify-between items-center text-lg font-medium line-through">
+<span>1x Confit de Pato</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="check_circle" data-weight="fill">check_circle</span>
+</li>
+<li class="flex justify-between items-center text-lg font-medium line-through">
+<span>1x Pechuga Sellada</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="check_circle" data-weight="fill">check_circle</span>
+</li>
+</ul>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<button class="py-4 px-4 bg-tertiary-container text-on-tertiary-container rounded-2xl font-black uppercase text-sm tracking-widest transition-all" disabled="">
+                            Preparando...
+                        </button>
+<button class="py-4 px-4 bg-primary text-on-primary rounded-2xl font-black uppercase text-sm tracking-widest transition-all shadow-lg active:scale-95 ring-4 ring-primary/20">
+                            Marcar Listo
+                        </button>
+</div>
+</div>
+<!-- Order Card 4 (Small) -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_40px_rgba(91,64,57,0.06)] border-l-[6px] border-stone-200 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-stone-400 font-bold text-xs uppercase tracking-widest mb-1 block">Bar • Pedido #1088</span>
+<h2 class="text-2xl font-bold font-headline text-on-surface">Plato Meze</h2>
+</div>
+<div class="text-right">
+<span class="text-on-surface font-black text-2xl">01:40</span>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<ul class="space-y-3 px-2">
+<li class="flex justify-between items-center text-lg font-medium">
+<span>3x Hummus Surtido</span>
+</li>
+</ul>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<button class="py-4 px-4 bg-surface-container-high text-on-surface-variant rounded-2xl font-black uppercase text-sm tracking-widest transition-all hover:bg-primary-container hover:text-on-primary-container active:scale-95">
+                            Prep
+                        </button>
+<button class="py-4 px-4 bg-surface-container-high text-on-surface-variant rounded-2xl font-black uppercase text-sm tracking-widest transition-all hover:bg-primary-container hover:text-on-primary-container active:scale-95">
+                            Listo
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white dark:bg-stone-900 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-3xl border-t border-stone-100 dark:border-stone-800">
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Menú</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300 rounded-xl px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Pedidos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Carrito</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Perfil</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Culinary Architect - Gestión de Pedidos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "tertiary": "#00628c",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#e4beb4",
+                        "on-secondary-container": "#600009",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "secondary-fixed": "#ffdad7",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#faf9f9",
+                        "primary-fixed": "#ffdbd1",
+                        "surface-variant": "#e3e2e2",
+                        "outline": "#907067",
+                        "inverse-surface": "#2f3131",
+                        "secondary-fixed-dim": "#ffb3ae",
+                        "on-tertiary-container": "#fcfcff",
+                        "tertiary-container": "#007caf",
+                        "secondary": "#b3272a",
+                        "surface-container-high": "#e9e8e8",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "background": "#faf9f9",
+                        "surface-tint": "#b02f00",
+                        "inverse-primary": "#ffb5a0",
+                        "on-secondary-fixed-variant": "#910816",
+                        "surface-dim": "#dadada",
+                        "on-primary-fixed-variant": "#862200",
+                        "primary-fixed-dim": "#ffb5a0",
+                        "surface-container-low": "#f4f3f3",
+                        "on-secondary-fixed": "#410004",
+                        "on-primary-fixed": "#3b0900",
+                        "secondary-container": "#fc5d59",
+                        "primary": "#b02f00",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#541200",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-background": "#1a1c1c",
+                        "primary-container": "#ff5722",
+                        "inverse-on-surface": "#f1f0f0",
+                        "surface-container": "#efeeed",
+                        "tertiary-fixed-dim": "#86cfff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#faf9f9",
+                        "on-surface": "#1a1c1c",
+                        "on-surface-variant": "#5b4039",
+                        "on-tertiary-fixed": "#001e2e",
+                        "tertiary-fixed": "#c8e6ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/85 dark:bg-stone-900/85 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center px-6 py-3">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-orange-700 dark:text-orange-500 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors p-2 rounded-full scale-95 active:duration-75">menu</button>
+<h1 class="text-xl font-black text-orange-800 dark:text-orange-500 italic font-manrope tracking-tight">The Culinary Architect</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8 items-center">
+<span class="font-manrope font-bold text-lg tracking-tight text-orange-700 dark:text-orange-500">Panel de Control</span>
+<span class="font-manrope font-bold text-lg tracking-tight text-stone-500 dark:text-stone-400 hover:text-orange-600 transition-colors cursor-pointer">Inventario</span>
+<span class="font-manrope font-bold text-lg tracking-tight text-stone-500 dark:text-stone-400 hover:text-orange-600 transition-colors cursor-pointer">Editor de Menú</span>
+</nav>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-orange-100">
+<img alt="Avatar de perfil de usuario" data-alt="Retrato de alta gama de un chef ejecutivo profesional con uniforme blanco frente a una cocina con iluminación suave" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtcDQRttfS6Tcb-GoIccjr7MBUCws2tDIeUcoO46q7BKIaOhsDQ23727Hh-ZeSJTUZ4LgN5XhGYsr5yumKKp4fvjsPNKIfHuXTNJFEOCd6WwcXFWqvPbzXU-N6JwZl-6RrP--mvnuZWvVqgoxsenZYHl_vjw23homWfDi8co2UJPSD56ocIHUU2cCGclPLSxD0YUHKTIwCUmUUbTeMIG47vLQ_L0yD7LAvjpDbnGa6_Dsy5Rsdkj9s7hF7vJDnh49Cw39CVqAi0i8"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16">
+<!-- NavigationDrawer (Sidebar) -->
+<aside class="hidden md:flex flex-col h-screen w-72 bg-stone-100 dark:bg-stone-950 p-4 shadow-xl fixed left-0">
+<div class="flex items-center gap-4 p-4 mb-8">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="Usuario Administrador" data-alt="Retrato de primer plano de un gerente de restaurante con un blazer oscuro profesional y sonriendo suavemente" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzkVEHSTCv-gFwG4KtvziUAVHA4963ljuJLNMDBHZEW-_0IXcKoCtga2HXKFJp9uzVqHphQf3vtUd8YHoZc-5_UNM5H0JUV_kvjKBPTZGJTA6K2_lqqjI8fatsGyW6YmVo_I5POHYiuVQqQWXZinYyg2WB2KTQYWJR69J31RympVX_3F7bRKqX2T_ocnKw-ilXR1yj5oYj1aUHeiIBHpDXyRO7DqRis_DUVW27nLlOfEkPwOKkwwp1w9K8nWm56g5msCW4UsRpzlw"/>
+</div>
+<div class="left_align">
+<p class="font-manrope font-extrabold text-orange-800 dark:text-orange-500 text-lg">Maître D'</p>
+<p class="text-xs text-stone-500 uppercase tracking-tighter">Modo Admin</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<div class="flex items-center gap-3 px-4 py-3 bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400 rounded-lg transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-inter text-sm font-medium">Panel de Control</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all duration-300 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-inter text-sm font-medium">Inventario</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all duration-300 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">group</span>
+<span class="font-inter text-sm font-medium">Gestión de Personal</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all duration-300 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-inter text-sm font-medium">Editor de Menú</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all duration-300 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">skillet</span>
+<span class="font-inter text-sm font-medium">Monitor de Cocina</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800 rounded-lg transition-all duration-300 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-inter text-sm font-medium">Analíticas</span>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 p-6 pb-32">
+<div class="max-w-7xl mx-auto">
+<header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Gestión de Pedidos</h2>
+<p class="text-on-surface-variant font-body">Gestiona el flujo de cocina en tiempo real y la satisfacción del cliente.</p>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-2">
+<button class="px-6 py-2 rounded-full bg-primary text-white font-bold text-sm shadow-lg hover:shadow-primary/20 transition-all">Todos los Pedidos</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-bold text-sm hover:bg-surface-container-highest transition-all">Hoy</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-bold text-sm hover:bg-surface-container-highest transition-all">Solo Prioritarios</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</header>
+<!-- Kanban Board -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Pending Column -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-headline font-bold text-secondary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                Pendientes
+                            </h3>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-md">3</span>
+</div>
+<div class="space-y-4">
+<!-- Order Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-secondary shadow-[0_12px_40px_rgba(91,64,57,0.06)] group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Mesa 12 • #2401</span>
+<h4 class="font-bold text-on-surface">Ribeye y Papas con Trufa</h4>
+</div>
+<span class="text-xs font-medium text-secondary-fixed-dim bg-secondary/10 px-2 py-1 rounded">Urgente</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>Pedido hace 8 min</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white bg-stone-200"></div>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-stone-300"></div>
+</div>
+<button class="text-primary font-bold text-xs hover:underline">Marcar en Preparación</button>
+</div>
+</div>
+<!-- Order Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-secondary shadow-[0_12px_40px_rgba(91,64,57,0.06)] group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Mesa 04 • #2405</span>
+<h4 class="font-bold text-on-surface">Risotto de la Huerta x2</h4>
+</div>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>Pedido hace 12 min</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white bg-stone-200"></div>
+</div>
+<button class="text-primary font-bold text-xs hover:underline">Marcar en Preparación</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Preparing Column -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-headline font-bold text-primary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                En Preparación
+                            </h3>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-md">2</span>
+</div>
+<div class="space-y-4">
+<!-- Order Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-primary shadow-[0_12px_40px_rgba(91,64,57,0.06)] group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Barra 02 • #2398</span>
+<h4 class="font-bold text-on-surface">Bisqué de Langosta y Vino</h4>
+</div>
+<div class="animate-pulse flex items-center justify-center bg-primary/10 w-6 h-6 rounded-full">
+<span class="material-symbols-outlined text-primary text-sm">skillet</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mb-4 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 65%;"></div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">person</span>
+<span>Chef Marc</span>
+</div>
+<button class="text-primary font-bold text-xs hover:underline">Pasar a Listo</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Ready Column -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-headline font-bold text-emerald-600 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                                Listos
+                            </h3>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-md">5</span>
+</div>
+<div class="space-y-4">
+<!-- Order Card 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-emerald-500 shadow-[0_12px_40px_rgba(91,64,57,0.06)] group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Mesa 21 • #2385</span>
+<h4 class="font-bold text-on-surface">Sliders de Wagyu (Dúo)</h4>
+</div>
+<span class="material-symbols-outlined text-emerald-500">check_circle</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Estación: Pase</span>
+</div>
+<button class="w-full py-2 bg-emerald-50 text-emerald-700 rounded-lg text-xs font-bold hover:bg-emerald-100 transition-colors">Entregar Ahora</button>
+</div>
+<!-- Order Card 5 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-emerald-500 shadow-[0_12px_40px_rgba(91,64,57,0.06)] group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Mesa 09 • #2389</span>
+<h4 class="font-bold text-on-surface">Ensalada César x3</h4>
+</div>
+<span class="material-symbols-outlined text-emerald-500">check_circle</span>
+</div>
+<button class="w-full py-2 bg-emerald-50 text-emerald-700 rounded-lg text-xs font-bold hover:bg-emerald-100 transition-colors">Entregar Ahora</button>
+</div>
+</div>
+</div>
+<!-- Delivered Column -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-headline font-bold text-stone-400 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-stone-400"></span>
+                                Entregados
+                            </h3>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-md">42</span>
+</div>
+<div class="space-y-4 opacity-70">
+<!-- Order Card 6 -->
+<div class="bg-surface-container-low p-4 rounded-xl shadow-none">
+<div class="flex justify-between items-center">
+<div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block">#2380 • Mesa 15</span>
+<h4 class="font-bold text-on-surface-variant">Especial de Lubina</h4>
+</div>
+<span class="material-symbols-outlined text-stone-400">done_all</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white dark:bg-stone-900 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-3xl border-t border-stone-100 dark:border-stone-800">
+<div class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300 rounded-xl px-4 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Menú</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 active:scale-90 transition-transform hover:text-orange-600">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Mis Pedidos</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 active:scale-90 transition-transform hover:text-orange-600">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Carrito</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1 active:scale-90 transition-transform hover:text-orange-600">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold">Perfil</span>
+</div>
+</nav>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 md:bottom-8 md:right-8 w-16 h-16 bg-gradient-to-br from-primary to-primary-container text-white rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform">add</span>
+</button>
+</body></html>
